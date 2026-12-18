@@ -45,6 +45,7 @@ Mobile marketing SaaS (customer engagement platform).
 
 ## Selected Projects
 
+- **[yomitoka](https://yomitoka.com/)** — a service for researching the financials and earnings disclosures of companies listed in Japan. Structures annual securities reports and earnings releases into performance trends, dividends, segments, and major shareholders, published as per-company pages; supports screening by financial criteria and side-by-side company comparison, and is also exposed as an MCP server that AI clients can query directly.
 - **[luanti-agent](https://github.com/konumaru/luanti-agent)** — reproducible Docker-based playground for AI-agent experiments on the Luanti voxel game: observation/control API as a Lua mod, FastAPI bot server, Python client implementing an observe→act control loop.
 - **Kaggle Expert** — competition medals in [M5 Forecasting – Accuracy](https://www.kaggle.com/c/m5-forecasting-accuracy) (time-series demand forecasting), [CommonLit Readability Prize](https://www.kaggle.com/c/commonlitreadabilityprize) (NLP), and [Predict Student Performance from Game Play](https://www.kaggle.com/competitions/predict-student-performance-from-game-play).
 

@@ -142,6 +142,7 @@
 
 ## 個人活動
 
+- **[yomitoka](https://yomitoka.com/)** — 国内上場企業の決算・財務を調べられるサービス。有価証券報告書・決算短信から業績推移、配当、セグメント、大株主などを構造化し、企業ページとして公開。財務条件によるスクリーニングや企業間比較に加え、AIクライアントから直接利用できるMCPサーバとしても提供
 - **[luanti-agent](https://github.com/konumaru/luanti-agent)** — ボクセルゲームLuanti上のAIエージェント実験基盤。観測・制御API（Luaモッド）、FastAPIボットサーバー、Pythonクライアントで observe→act の制御ループを再現可能なDocker環境として構築
 - **Kaggle Expert** — [M5 Forecasting - Accuracy](https://www.kaggle.com/c/m5-forecasting-accuracy)（時系列需要予測）、[CommonLit Readability Prize](https://www.kaggle.com/c/commonlitreadabilityprize)（自然言語処理）、[Predict Student Performance from Game Play](https://www.kaggle.com/competitions/predict-student-performance-from-game-play)（成績予測）で入賞
 - そのほか：[pycalf](https://github.com/konumaru/pycalf)（因果推論ライブラリ、PyPI公開）、[nlnomy](https://github.com/konumaru/nlnomy)（コンテンツモデレーション検証アプリ）、[AIミュージックバトル『弁財天』](https://note.com/konumr/n/n89db6c64427e)（VAEによる自動作曲で参加）、[p5gallery](https://konumaru.com/p5gallery/)（メディアアート公開サイト）など
