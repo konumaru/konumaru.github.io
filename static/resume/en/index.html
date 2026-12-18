@@ -207,7 +207,16 @@ hr {
   page-break-before: always;
 }
 
-/* Never orphan a heading at the very bottom of a page. */
+/* Chromium's print engine honours `break-inside: avoid` but ignores
+   `break-after`/`break-before: avoid`, so a heading glued to the next block by
+   those alone still ends up stranded at the foot of a page. build.mjs instead
+   wraps each heading with the block it introduces — and each 体制/担当 box with
+   its bullets — in .keep, which moves to the next page as a unit. */
+.keep {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 h1,
 h2,
 h3,
@@ -216,15 +225,6 @@ h4 {
   page-break-after: avoid;
   break-inside: avoid;
   page-break-inside: avoid;
-}
-
-/* Keep a heading glued to the block that follows it. */
-h2 + *,
-h3 + *,
-h4 + *,
-blockquote + ul {
-  break-before: avoid;
-  page-break-before: avoid;
 }
 
 /* Keep a bullet (and its sub-bullets) intact; keep table rows intact. */
@@ -550,8 +550,11 @@ p {
 <h1>Rui Konuma</h1>
 <p>Customer-Facing GenAI Engineer / Technical Product Lead</p>
 <p>Tokyo, Japan | <a href="mailto:konumaru1022@gmail.com">konumaru1022@gmail.com</a> | <a href="https://www.linkedin.com/in/konumaru">LinkedIn</a> | <a href="https://github.com/konumaru">GitHub</a> | <a href="https://konumaru.com/">Blog</a> | <a href="https://www.kaggle.com/konumaru">Kaggle</a></p>
+<div class="keep">
 <h2>Summary</h2>
 <p>Customer-facing GenAI engineer and technical product lead with 8 years across machine-learning engineering, data science, and AI product delivery. Experienced in building production-grade GenAI applications, RAG systems, AI agents, and workflow automation tools from discovery and prototyping through deployment and operations. Strong at integrating AI systems with real business workflows, cloud infrastructure, APIs, and SaaS tools.</p>
+</div>
+<div class="keep">
 <h2>Skills</h2>
 <ul>
 <li><strong>GenAI / LLM</strong>: RAG, AI agents, prompt engineering, LLM evaluation &amp; observability (Opik, promptfoo), model selection, OpenAI API / Agents SDK</li>
@@ -559,9 +562,12 @@ p {
 <li><strong>Data / ML</strong>: recommender systems, causal inference, forecasting, experiment design; Kaggle Expert</li>
 <li><strong>Engineering</strong>: Python, TypeScript/Next.js, GCP (Cloud Run), AWS, Supabase, Stripe, Elasticsearch, Playwright, Slack apps</li>
 </ul>
+</div>
+<div class="keep">
 <h2>Experience</h2>
 <h3>Explaza Inc. — Lead AI Producer (PdM) | Sep 2024 – Present</h3>
 <p>Generative-AI startup providing AI products and enterprise AI enablement (capital and business alliance with Matsuo Institute; NVIDIA Inception partner).</p>
+</div>
 <ul>
 <li>Lead client-facing generative-AI projects end-to-end — business discovery, requirements structuring, prototype design, delivery management, and production rollout — for clients in real estate, enterprise, sales, and marketing.</li>
 <li>Launched <strong>project &quot;Camelot&quot;</strong>, an agentic AI for real-estate planning, co-developed with Tokyo Asset Solution Inc. (<a href="https://explaza.jp/news/20251204">publicly announced, Dec 2025</a>); instrumented the agent with Opik for trace-based debugging and LLM output evaluation.</li>
@@ -569,26 +575,33 @@ p {
 <li>Founded <strong>&quot;Biz Agent Ops&quot;</strong> — embedding AI agents into internal business operations (sales, recruiting, marketing, support): a Slack-resident sales agent automating business-card-to-HubSpot workflows, a Chrome extension generating recruiting scout messages, Playwright-based form-outreach automation, and auto-generated help pages — shifting operations previously shared by multiple people, including contract and side-job staff, to being run by a single person. Published the approach externally (<a href="https://note.com/konumr/n/n9e5ce3b72543">note article</a>).</li>
 <li>Built the team's LLM evaluation and cost-aware model-selection framework; systematized reproducible prompt-design practices and quality-monitoring processes for LLM outputs.</li>
 </ul>
+<div class="keep">
 <h3>note Inc. — Technical Product Manager | Sep 2021 – Aug 2024</h3>
 <p>Media platform where anyone can publish and sell content; one of Japan's largest creator platforms.</p>
+</div>
 <ul>
 <li>Revamped the home-feed recommendation system to surface content beyond followed creators; designed and ran A/B tests, confirmed improvement in key engagement metrics, and shipped to production (<a href="https://note.com/info/n/na6401a53bdb2">public case study</a>).</li>
 <li>Led the search-platform migration from AWS CloudSearch to Elasticsearch (team of 1 PM + 2 engineers): clarified business requirements the legacy stack could not meet, improving search relevance, customizability, and operating cost.</li>
 <li>Designed and drove a <strong>content-delivery API hub</strong> (1 PM + 3–4 engineers): a YAML-defined endpoint layer over multiple data sources that replaced one-off integrations and reduced development lead time for content-delivery features.</li>
 <li>Prototyped article categorization and content moderation with the OpenAI API to validate GenAI use in the existing product.</li>
 </ul>
+<div class="keep">
 <h3>Repro Inc. — ML Engineer → Associate Product Manager | Jul 2018 – Aug 2021</h3>
 <p>Mobile marketing SaaS (customer engagement platform).</p>
+</div>
 <ul>
 <li>Built and validated ML features to automate campaign-operation work — purchase prediction, push-notification send-time optimization, and causal-inference analyses — then moved into product (Associate PM) to bring these prototypes to market through market research, user interviews, and PRD/MRD authoring.</li>
 <li>Client data-science engagements: analytics platform and dashboards on AWS Redshift + Tableau, CTR-prediction models for ad placements, and lead-scoring models.</li>
 </ul>
+<div class="keep">
 <h2>Selected Projects</h2>
 <ul>
 <li><strong><a href="https://yomitoka.com/">yomitoka</a></strong> — a service for researching the financials and earnings disclosures of companies listed in Japan. Structures annual securities reports and earnings releases into performance trends, dividends, segments, and major shareholders, published as per-company pages; supports screening by financial criteria and side-by-side company comparison, and is also exposed as an MCP server that AI clients can query directly.</li>
 <li><strong><a href="https://github.com/konumaru/luanti-agent">luanti-agent</a></strong> — reproducible Docker-based playground for AI-agent experiments on the Luanti voxel game: observation/control API as a Lua mod, FastAPI bot server, Python client implementing an observe→act control loop.</li>
 <li><strong>Kaggle Expert</strong> — competition medals in <a href="https://www.kaggle.com/c/m5-forecasting-accuracy">M5 Forecasting – Accuracy</a> (time-series demand forecasting), <a href="https://www.kaggle.com/c/commonlitreadabilityprize">CommonLit Readability Prize</a> (NLP), and <a href="https://www.kaggle.com/competitions/predict-student-performance-from-game-play">Predict Student Performance from Game Play</a>.</li>
 </ul>
+</div>
+<div class="keep">
 <h2>Writing &amp; Talks</h2>
 <ul>
 <li><a href="https://konumaru.com/202610/ai-agent%E3%81%AE%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%81%AE%E3%81%B2%E3%81%AA%E5%BD%A2/">A requirements template for AI agents</a> (Blog, Oct 2026)</li>
@@ -596,8 +609,11 @@ p {
 <li><a href="https://note.com/konumr/n/n46826805cbc6">An ML engineer managing a recommendation feature as a PM</a> (note, Jul 2022)</li>
 <li><a href="https://speakerdeck.com/konumaru/rekomendoenzinwo-figma-debao-su-ux-risati">Rapid UX research for a recommendation engine with Figma prototypes</a> (Speaker Deck, Dec 2021)</li>
 </ul>
+</div>
+<div class="keep">
 <h2>Education</h2>
 <p><strong>Meiji University</strong> (Tokyo) — B.S. in Frontier Media Science, School of Interdisciplinary Mathematical Sciences | Mar 2019</p>
+</div>
 
 </main>
 </body>

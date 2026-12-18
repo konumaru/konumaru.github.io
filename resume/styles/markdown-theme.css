@@ -201,7 +201,16 @@ hr {
   page-break-before: always;
 }
 
-/* Never orphan a heading at the very bottom of a page. */
+/* Chromium's print engine honours `break-inside: avoid` but ignores
+   `break-after`/`break-before: avoid`, so a heading glued to the next block by
+   those alone still ends up stranded at the foot of a page. build.mjs instead
+   wraps each heading with the block it introduces — and each 体制/担当 box with
+   its bullets — in .keep, which moves to the next page as a unit. */
+.keep {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 h1,
 h2,
 h3,
@@ -210,15 +219,6 @@ h4 {
   page-break-after: avoid;
   break-inside: avoid;
   page-break-inside: avoid;
-}
-
-/* Keep a heading glued to the block that follows it. */
-h2 + *,
-h3 + *,
-h4 + *,
-blockquote + ul {
-  break-before: avoid;
-  page-break-before: avoid;
 }
 
 /* Keep a bullet (and its sub-bullets) intact; keep table rows intact. */

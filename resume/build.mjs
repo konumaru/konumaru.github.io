@@ -15,6 +15,82 @@ const headCustom = readFileSync(join(here, "head-custom.html"), "utf8");
 
 const md = new MarkdownIt({ html: true, linkify: true });
 
+// Chromium's print engine ignores `break-after: avoid`, so a heading or a
+// 体制/担当 meta box can be left stranded at the foot of a page while the
+// content it introduces starts on the next one. Only `break-inside: avoid` is
+// honoured, so group each heading run with the block it introduces (and each
+// meta box with its bullet list) into a .keep div that must not be split.
+// markdown-it emits one block-level tag per line, which makes this a scan.
+const HEADING_LINE = /^<h[234]>.*<\/h[234]>$/;
+
+function takeBlock(lines, start) {
+  const line = lines[start];
+  const open = line.match(/^<(blockquote|ul|table|div)[\s>]/);
+  if (!open) return { block: [line], next: start + 1 };
+
+  const tag = open[1];
+  const block = [];
+  let depth = 0;
+  let i = start;
+  do {
+    if (lines[i].startsWith(`<${tag}>`) || lines[i].startsWith(`<${tag} `)) depth += 1;
+    if (lines[i] === `</${tag}>`) depth -= 1;
+    block.push(lines[i]);
+    i += 1;
+  } while (i < lines.length && depth > 0);
+  return { block, next: i };
+}
+
+function groupForPageBreaks(html) {
+  const lines = html.split("\n");
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    if (!lines[i].trim()) {
+      out.push(lines[i]);
+      i += 1;
+      continue;
+    }
+
+    const group = [];
+
+    // A run of headings (e.g. 職務内容 → 会社名) introduces the same block.
+    while (i < lines.length && HEADING_LINE.test(lines[i])) {
+      group.push(lines[i]);
+      i += 1;
+    }
+
+    if (group.length > 0) {
+      // Pull in the one block the heading introduces, unless the next thing is
+      // itself a heading — that case is already covered by the loop above.
+      if (i < lines.length && lines[i].trim() && !HEADING_LINE.test(lines[i])) {
+        const { block, next } = takeBlock(lines, i);
+        group.push(...block);
+        i = next;
+      }
+    } else if (lines[i] === "<blockquote>") {
+      // A meta box belongs with the bullets that follow it.
+      const { block, next } = takeBlock(lines, i);
+      group.push(...block);
+      i = next;
+      if (i < lines.length && lines[i] === "<ul>") {
+        const list = takeBlock(lines, i);
+        group.push(...list.block);
+        i = list.next;
+      }
+    } else {
+      out.push(lines[i]);
+      i += 1;
+      continue;
+    }
+
+    out.push('<div class="keep">', ...group, "</div>");
+  }
+
+  return out.join("\n");
+}
+
 const targets = [
   {
     src: "README.md",
@@ -38,7 +114,7 @@ const targets = [
 
 for (const t of targets) {
   const markdown = readFileSync(join(here, t.src), "utf8");
-  const body = md.render(markdown);
+  const body = groupForPageBreaks(md.render(markdown));
 
   const html = `<!doctype html>
 <html lang="${t.lang}">
