@@ -207,7 +207,16 @@ hr {
   page-break-before: always;
 }
 
-/* Never orphan a heading at the very bottom of a page. */
+/* Chromium's print engine honours `break-inside: avoid` but ignores
+   `break-after`/`break-before: avoid`, so a heading glued to the next block by
+   those alone still ends up stranded at the foot of a page. build.mjs instead
+   wraps each heading with the block it introduces — and each 体制/担当 box with
+   its bullets — in .keep, which moves to the next page as a unit. */
+.keep {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 h1,
 h2,
 h3,
@@ -216,15 +225,6 @@ h4 {
   page-break-after: avoid;
   break-inside: avoid;
   page-break-inside: avoid;
-}
-
-/* Keep a heading glued to the block that follows it. */
-h2 + *,
-h3 + *,
-h4 + *,
-blockquote + ul {
-  break-before: avoid;
-  page-break-before: avoid;
 }
 
 /* Keep a bullet (and its sub-bullets) intact; keep table rows intact. */
@@ -553,8 +553,11 @@ p {
 <p>明治大学 総合数理学部 先端メディアサイエンス学科 卒業（2019年3月）</p>
 <p><a href="https://www.linkedin.com/in/konumaru">LinkedIn</a> / <a href="https://github.com/konumaru">GitHub</a> / <a href="https://zenn.dev/konumaru">Zenn</a> / <a href="https://x.com/konumaruuu_v2">X</a> / <a href="https://konumaru.com/">blog</a> / <a href="https://note.com/konumr">note</a> / <a href="https://speakerdeck.com/konumaru">SpeakerDeck</a> / <a href="https://www.kaggle.com/konumaru">Kaggle</a></p>
 </div>
+<div class="keep">
 <h2>職歴要約</h2>
 <p>機械学習エンジニアとしてキャリアを開始し、データ解析・プロダクトマネジメントを経て、現在は株式会社エクスプラザのLead AI Producerとして生成AI事業の立ち上げから運用までを一貫して担当しています。クライアントの業務理解から要件定義、プロトタイピング、本番導入・運用までを伴走しながら推進してきました。曖昧な事業課題を整理し、動くAIシステムとして実装しきることが強みです。</p>
+</div>
+<div class="keep">
 <h2>職歴一覧</h2>
 <table>
 <thead>
@@ -598,6 +601,8 @@ p {
 </tr>
 </tbody>
 </table>
+</div>
+<div class="keep">
 <h2>スキル</h2>
 <ul>
 <li><strong>生成AI・LLM</strong>：RAG、AIエージェント、プロンプトエンジニアリング、LLM評価・オブザーバビリティ（Opik、promptfoo）、モデル選定、OpenAI API / Agents SDK</li>
@@ -605,12 +610,16 @@ p {
 <li><strong>プロダクト</strong>：課題発見、要求・要件定義、UIUX設計、ステークホルダー調整</li>
 <li><strong>開発</strong>：Python、TypeScript / Next.js、GCP（Cloud Run）、AWS、Supabase、Stripe、Elasticsearch、Playwright</li>
 </ul>
+</div>
+<div class="keep">
 <h2>職務内容</h2>
 <h3>2024/09〜現在　株式会社エクスプラザ</h3>
 <blockquote>
 <p><strong>事業内容</strong>　生成AIプロダクトの開発、企業向けAI活用支援</p>
 <p><strong>役割</strong>　Lead AI Producer（PdM）。生成AI事業の立ち上げ、受託・共同開発案件の企画推進、社内業務の自動化</p>
 </blockquote>
+</div>
+<div class="keep">
 <blockquote>
 <h4>生成AIの受託・共同開発</h4>
 <p><strong>体制</strong>　PM兼テックリード 1名（本人）、エンジニア 3名、UIUXデザイナー 1名</p>
@@ -625,6 +634,8 @@ p {
 </li>
 <li>専門書類からの構造化データ抽出ツール、エンタープライズ向けチャットボット、市場・競合調査AIツールなどをPoCから実装まで推進</li>
 </ul>
+</div>
+<div class="keep">
 <blockquote>
 <h4>社内業務のAIエージェント化（Biz Agent Ops）</h4>
 <p><strong>体制</strong>　1名（企画から開発・運用まで単独で担当）</p>
@@ -634,11 +645,15 @@ p {
 <li>名刺登録〜HubSpot連携のSlack常駐営業エージェント、スカウト文自動生成Chrome拡張、Playwrightによるフォーム営業自動化などを開発</li>
 <li>副業・業務委託を含む複数名で分担していた業務を、1人で遂行できる体制へ移行</li>
 </ul>
+</div>
+<div class="keep">
 <h3>2021/09〜2024/08　note株式会社</h3>
 <blockquote>
 <p><strong>事業内容</strong>　メディアプラットフォーム「note」の運営（国内最大級のクリエイタープラットフォーム）</p>
 <p><strong>役割</strong>　テクニカルプロダクトマネージャー（推薦・検索、API基盤、UIUX改善）</p>
 </blockquote>
+</div>
+<div class="keep">
 <blockquote>
 <h4>ホーム画面のレコメンド改善（2022/08 リリース）</h4>
 <p><strong>体制</strong>　PdM 1名（本人）、エンジニア 2名、データサイエンティスト 1名、デザイナー 1名</p>
@@ -649,6 +664,8 @@ p {
 <li>AWS SageMakerの推薦結果をSpreadsheet経由でFigmaへ連携し、実機で触れるプロトタイプを開発前に用意。社内ユーザーテストで、リリース後に問題化しうるTrust &amp; Safety上のリスクを早期に発見</li>
 <li>A/Bテストで主要指標の改善を確認し、ユーザーインタビューで定性面も検証したうえで本番反映（<a href="https://note.com/info/n/na6401a53bdb2">公開事例</a>）</li>
 </ul>
+</div>
+<div class="keep">
 <blockquote>
 <h4>新規会員登録・内部回遊の改善</h4>
 <p><strong>体制</strong>　PdM 2名（うち1名が本人）、エンジニア 1名、デザイナー 1名</p>
@@ -658,6 +675,8 @@ p {
 <li>新規会員登録を妨げる要素と、登録後に回遊しにくい体験を整理</li>
 <li>定性的に直す箇所とA/Bテストで判断する箇所を切り分けて改善し、登録率と内部回遊の改善に貢献</li>
 </ul>
+</div>
+<div class="keep">
 <blockquote>
 <h4>検索基盤の移行（AWS CloudSearch → Elasticsearch）</h4>
 <p><strong>体制</strong>　PdM 1名（本人）、エンジニア 2名</p>
@@ -667,6 +686,8 @@ p {
 <li>既存基盤では満たしにくいビジネス要件を整理し、インセプションデッキで目的と進め方をチームで合意</li>
 <li>Elasticsearchへの移行を推進し、検索精度・カスタマイズ性・運用コストを改善</li>
 </ul>
+</div>
+<div class="keep">
 <blockquote>
 <h4>コンテンツ配信API Hubの企画・開発</h4>
 <p><strong>体制</strong>　PdM 1名（本人）、エンジニア 3〜4名</p>
@@ -676,15 +697,21 @@ p {
 <li>個別対応になっていたコンテンツ配信の開発を整理し、複数データソースをYAML定義で接続してendpointを作れるAPI Hubを企画・開発</li>
 <li>開発を共通化し、コンテンツ配信機能の開発工数を削減</li>
 </ul>
+</div>
+<div class="keep">
 <h4>その他</h4>
 <ul>
 <li>OpenAI APIを用いた記事カテゴリー分類・コンテンツモデレーションのプロトタイピングで、既存プロダクトへの生成AI活用を検証</li>
 </ul>
+</div>
+<div class="keep">
 <h3>2018/07〜2021/08　Repro株式会社</h3>
 <blockquote>
 <p><strong>事業内容</strong>　モバイルマーケティングSaaS「Repro」の開発・提供</p>
 <p><strong>役割</strong>　分析・機械学習エンジニア → 機械学習エンジニア → アソシエイトPdM</p>
 </blockquote>
+</div>
+<div class="keep">
 <blockquote>
 <h4>2020/11〜2021/08　アソシエイトプロダクトマネージャー</h4>
 <p><strong>体制</strong>　PO 1名、PMM 1名、PdM 2名（うち1名が本人）</p>
@@ -694,6 +721,8 @@ p {
 <li>自ら作った機械学習のプロトタイプを製品として市場に出すため、PdMへ職種転換</li>
 <li>ユーザー課題を起点に提供すべき機能を整理し、開発チームと連携して機能要件を定義</li>
 </ul>
+</div>
+<div class="keep">
 <blockquote>
 <h4>2019/04〜2020/11　機械学習エンジニア（機械学習機能の実証実験）</h4>
 <p><strong>体制</strong>　EM 1名、エンジニア 1名、データサイエンティスト 1名（本人）</p>
@@ -703,6 +732,8 @@ p {
 <li>運用代行業務の負荷を下げるため、クライアントの日々の運用作業を自動化する機械学習機能を検証</li>
 <li>購買予測モデル、Push配信時間帯の最適化モデル、因果推論によるアプリ行動の解析・レポーティングをプロトタイプとして開発・検証</li>
 </ul>
+</div>
+<div class="keep">
 <blockquote>
 <h4>2018/07〜2019/04　分析・機械学習エンジニア（クライアント向けデータサイエンス支援）</h4>
 <p><strong>体制</strong>　クライアントごとの個別案件として担当</p>
@@ -713,18 +744,25 @@ p {
 <li>広告企業：広告枠のCTR予測モデルを構築</li>
 <li>HR企業：リードスコアリングモデルの構築、エンジニア採用向けWebサービスの開発</li>
 </ul>
+</div>
+<div class="keep">
 <h2>個人活動</h2>
 <ul>
+<li><strong><a href="https://yomitoka.com/">yomitoka</a></strong> — 国内上場企業の決算・財務を調べられるサービス。有価証券報告書・決算短信から業績推移、配当、セグメント、大株主などを構造化し、企業ページとして公開。財務条件によるスクリーニングや企業間比較に加え、AIクライアントから直接利用できるMCPサーバとしても提供</li>
 <li><strong><a href="https://github.com/konumaru/luanti-agent">luanti-agent</a></strong> — ボクセルゲームLuanti上のAIエージェント実験基盤。観測・制御API（Luaモッド）、FastAPIボットサーバー、Pythonクライアントで observe→act の制御ループを再現可能なDocker環境として構築</li>
 <li><strong>Kaggle Expert</strong> — <a href="https://www.kaggle.com/c/m5-forecasting-accuracy">M5 Forecasting - Accuracy</a>（時系列需要予測）、<a href="https://www.kaggle.com/c/commonlitreadabilityprize">CommonLit Readability Prize</a>（自然言語処理）、<a href="https://www.kaggle.com/competitions/predict-student-performance-from-game-play">Predict Student Performance from Game Play</a>（成績予測）で入賞</li>
 <li>そのほか：<a href="https://github.com/konumaru/pycalf">pycalf</a>（因果推論ライブラリ、PyPI公開）、<a href="https://github.com/konumaru/nlnomy">nlnomy</a>（コンテンツモデレーション検証アプリ）、<a href="https://note.com/konumr/n/n89db6c64427e">AIミュージックバトル『弁財天』</a>（VAEによる自動作曲で参加）、<a href="https://konumaru.com/p5gallery/">p5gallery</a>（メディアアート公開サイト）など</li>
 </ul>
+</div>
+<div class="keep">
 <h2>技術発信</h2>
 <h4>実装・プロトタイピング</h4>
 <ul>
 <li><a href="https://zenn.dev/explaza/articles/fb0f2a50612397">ElevenLabs APIを使った多言語リアルタイム対話システム作ってみた</a>（Zenn、2025/11） — Realtime STT・Streaming TTSとOpenAI APIをPythonで組み合わせ、音声対話のPoCを最小構成で実装</li>
 <li><a href="https://speakerdeck.com/konumaru/rekomendoenzinwo-figma-debao-su-ux-risati">レコメンドエンジンを Figma で爆速 UX リサーチ</a>（SpeakerDeck、2021/12） — 推薦結果をSpreadsheet経由でFigmaに流し込み、本番実装の前に触れるプロトタイプでUXを検証する手法</li>
 </ul>
+</div>
+<div class="keep">
 <h4>プロダクトマネジメント</h4>
 <ul>
 <li><a href="https://konumaru.com/202610/ai-agent%E3%81%AE%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%81%AE%E3%81%B2%E3%81%AA%E5%BD%A2/">AI Agentの要件定義のひな形</a>（ブログ、2026/10） — AIエージェントの要件を「出力形式・ナレッジ収集・処理・結果検査と例外処理」の4観点で漏れなく定義する枠組み</li>
@@ -732,6 +770,7 @@ p {
 <li><a href="https://note.com/konumr/n/n9e5ce3b72543">Biz Agent Ops はじめました</a>（note、2025/07） — 社内業務にAIエージェントを組み込んで自動化する取り組みの言語化</li>
 <li><a href="https://note.com/konumr/n/n46826805cbc6">機械学習エンジニアがPdMとして推薦機能をマネージメントしたらこうなった</a>（note、2022/07） — 触れるプロトタイプ・A/Bテスト・ユーザーインタビューで推薦機能を改善したPdMの実践</li>
 </ul>
+</div>
 
 </main>
 </body>
